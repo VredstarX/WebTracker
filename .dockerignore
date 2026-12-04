@@ -1,0 +1,9 @@
+.git
+.env
+tracker.toml
+data/
+profile/
+.venv/
+**/__pycache__
+.pytest_cache/
+tests/

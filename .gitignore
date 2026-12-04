@@ -1,0 +1,18 @@
+# Your real config, secrets and data stay out of git
+tracker.toml
+.env
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Browser profile (holds your login session): treat as a secret
+profile/
+
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
