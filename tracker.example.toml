@@ -1,0 +1,69 @@
+# page-tracker config. Copy to tracker.toml and edit.
+# Durations: a number plus s, m, h or d ("30m", "1h", "2d").
+
+[tracker]
+timezone = "America/Edmonton"
+default_interval = "24h"   # how often a target is checked outside any season
+host_delay = "5s"          # pause between two requests to the same host
+timeout = "30s"            # per request
+user_agent = "page-tracker/0.1 (personal change monitor)"
+
+# Seasons: date ranges (inclusive, local time) with their own interval.
+# A target follows every season unless it lists `seasons = [...]` itself.
+[[seasons]]
+name = "spring-summer-registration"
+start = 2027-02-01
+end = 2027-03-15
+interval = "1h"
+
+[[seasons]]
+name = "fall-winter-registration"
+start = 2027-06-15
+end = 2027-08-15
+interval = "1h"
+
+# Course sections on the UAlberta catalogue: one target per course.
+# Each year, just edit `courses`.
+[catalogue]
+url_template = "https://apps.ualberta.ca/catalogue/course/{subject}/{number}"
+subject = "cmput"
+courses = [174, 201, 301, 401, 404]
+terms = []                 # [] = every term on the page; or e.g. ["Fall", "Winter 2027"]
+components = ["LECTURE"]   # [] = labs and seminars too (labs rarely list an instructor)
+placeholders = ["", "TBA", "TBD", "Waiting", "Staff", "To be announced"]
+
+# Course websites built from GitHub repos. A change is a new commit.
+[[targets]]
+id = "cmput301-site"
+label = "CMPUT 301"
+url = "https://ualberta-cmput301.github.io"
+kind = "github"
+repo = "ualberta-cmput301/ualberta-cmput301.github.io"   # confirmed: the site links to it
+branch = "main"
+ignore_paths = ["theme/**", "*.css"]
+
+[[targets]]
+id = "cmput404-site"
+label = "CMPUT 404"
+url = "https://uofa-cmput404.github.io"
+kind = "github"
+repo = "uofa-cmput404/uofa-cmput404.github.io"   # not yet confirmed: run `tracker doctor`
+branch = "main"
+
+# A plain web page, reduced to its main text.
+# [[targets]]
+# id = "cmput401-outline"
+# label = "CMPUT 401"
+# url = "https://ualberta-cmput401.github.io/course-docs/course-outline"
+# kind = "html"
+# selector = "main"
+# ignore = ['Last updated .*', '\d+ min read']
+# interval = "12h"
+
+# A PDF, compared by its text.
+# [[targets]]
+# id = "cmput201-syllabus"
+# label = "CMPUT 201"
+# url = "https://webdocs.cs.ualberta.ca/~someone/CMPUT201/syllabus.pdf"
+# kind = "pdf"
+# ignore = ['Last updated:.*']
