@@ -1,18 +1,22 @@
 # Paste the `tracker` service and the volume into PersonalOS's compose file.
-# Paths assume this repo is checked out next to that file as ./page-tracker.
+#
+# The two repos stay separate, side by side:
+#   ~/projects/personalos/      PersonalOS repo, with compose.yml
+#   ~/projects/page-tracker/    this repo
+# so the paths below point one level up, out of the PersonalOS folder.
 services:
   tracker:
-    build: ./page-tracker
+    build: ../page-tracker
     container_name: page-tracker
     restart: unless-stopped
-    env_file: ./page-tracker/.env          # TRACKER_API_KEY, GITHUB_TOKEN
+    env_file: ../page-tracker/.env         # TRACKER_API_KEY, GITHUB_TOKEN
     ports:
       # Only on the Tailscale address, like the PersonalOS hub.
       # TAILSCALE_IP comes from the .env next to the compose file (or write the IP here).
       - "${TAILSCALE_IP:?set TAILSCALE_IP}:${TRACKER_PORT:-8765}:8765"
     volumes:
       - tracker-data:/data
-      - ./page-tracker/tracker.toml:/config/tracker.toml:ro
+      - ../page-tracker/tracker.toml:/config/tracker.toml:ro
 
 volumes:
   tracker-data:

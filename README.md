@@ -37,11 +37,22 @@ pytest                                 # tests, no network needed
 
 ### Run it next to PersonalOS (Docker Compose)
 
-1. Check this repo out next to PersonalOS's `compose.yml` as `./page-tracker`.
-2. In `./page-tracker`, create `tracker.toml` and `.env` as above.
-3. Paste the service and volume from [`compose.snippet.yml`](compose.snippet.yml) into PersonalOS's compose file.
-4. Make sure `TAILSCALE_IP` is set in the `.env` beside that compose file (PersonalOS probably has it already).
-5. `docker compose up -d --build tracker`
+Keep the two repos side by side, not one inside the other, so PersonalOS's git never sees this one:
+
+```text
+~/projects/
+  personalos/      PersonalOS repo, with compose.yml
+  page-tracker/    this repo
+```
+
+1. In `page-tracker/`, create `tracker.toml` and `.env` as above (`chmod 600 .env`).
+2. Paste the service and volume from [`compose.snippet.yml`](compose.snippet.yml) into PersonalOS's compose file.
+   Its paths (`../page-tracker/...`) point out of the PersonalOS folder to this one; adjust them if your folders
+   are elsewhere.
+3. Make sure `TAILSCALE_IP` is set in the `.env` beside that compose file (PersonalOS probably has it already).
+4. From the PersonalOS folder: `docker compose up -d --build tracker`
+
+To update the tracker later, `git pull` (or edit) in `page-tracker/`, then run step 4 again.
 
 Data (the SQLite database) lives in the `tracker-data` volume. The config is mounted read-only; restart the
 container after editing it (`docker compose restart tracker`).
