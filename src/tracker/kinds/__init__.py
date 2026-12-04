@@ -3,10 +3,11 @@
 See base.py for the functions a kind module provides.
 """
 
-from tracker.kinds import github, html, pdf
+from tracker.kinds import class_schedule, github, html, pdf
 
 KINDS = {
     "html": html,
     "pdf": pdf,
     "github": github,
+    "class_schedule": class_schedule,
 }
