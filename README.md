@@ -42,17 +42,17 @@ Keep the two repos side by side, not one inside the other, so PersonalOS's git n
 ```text
 ~/projects/
   personalos/      PersonalOS repo, with compose.yml
-  page-tracker/    this repo
+  WebTracker/      this repo (git clone https://github.com/VredstarX/WebTracker)
 ```
 
-1. In `page-tracker/`, create `tracker.toml` and `.env` as above (`chmod 600 .env`).
+1. In `WebTracker/`, create `tracker.toml` and `.env` as above (`chmod 600 .env`).
 2. Paste the service and volume from [`compose.snippet.yml`](compose.snippet.yml) into PersonalOS's compose file.
-   Its paths (`../page-tracker/...`) point out of the PersonalOS folder to this one; adjust them if your folders
+   Its paths (`../WebTracker/...`) point out of the PersonalOS folder to this one; adjust them if your folders
    are elsewhere.
 3. Make sure `TAILSCALE_IP` is set in the `.env` beside that compose file (PersonalOS probably has it already).
 4. From the PersonalOS folder: `docker compose up -d --build tracker`
 
-To update the tracker later, `git pull` (or edit) in `page-tracker/`, then run step 4 again.
+To update the tracker later, `git pull` in `WebTracker/`, then run step 4 again.
 
 Data (the SQLite database) lives in the `tracker-data` volume. The config is mounted read-only; restart the
 container after editing it (`docker compose restart tracker`).
